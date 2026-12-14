@@ -1,8 +1,10 @@
 
 run:
-  index_vcf: True
+  index_vcf: False
+  norm_vcf: True
 
 workspace: "results/test_chr22"
+reference: "/group/diangelantonio/public_data/liftOver/hg38.fa"
 chroms: [21, 22]
 batches: ['batch_a', 'batch_b']
 
