@@ -1,0 +1,13 @@
+
+run:
+  index_vcf: True
+
+workspace: "results/test_chr22"
+chroms: [21, 22]
+batches: ['batch_a', 'batch_b']
+
+cores:
+  tabix: 8
+  plink: 1
+  bcftools: 8
+  
