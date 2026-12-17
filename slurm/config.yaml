@@ -1,0 +1,42 @@
+executor: slurm
+jobs: 250
+software-deployment-method:
+   - conda
+   - apptainer
+retries: 0
+max-jobs-per-second: 100
+max-status-checks-per-second: 1
+local-cores: 1
+cores: &cores 4
+latency-wait: 60
+keep-going: True
+rerun-incomplete: False
+printshellcmds: True
+scheduler: ilp
+slurm-keep-successful-logs: True
+benchmark-extended: true
+
+
+default-resources:
+    slurm_partition: cpuq
+    mem_mb: attempt * 512
+    threads: 1
+    runtime: attempt * 10
+set-threads:
+    index_geno: *cores
+    normalize_geno: *cores
+    rule_next: *cores
+    rule_next: *cores
+set-resources:
+    index_geno:
+        mem_mb: 3500 + attempt * 512
+        threads: *cores
+    normalize_geno:
+        mem_mb: 256 + attempt * 256
+        threads: *cores
+    rule_next:
+        mem_mb: 3500 + attempt * 512
+        threads: *cores
+    rule_next:
+        mem_mb: 3500 + attempt * 512
+        threads: *cores
