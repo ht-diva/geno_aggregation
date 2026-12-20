@@ -2,16 +2,17 @@
 rule combine_geno:
     input:
         vcfs = [
-            "/processing_data/shared_datasets/plasma_proteome/interval/genotypes/b38_TOPMED_imputed/unfiltered/batch_a/chr{chrom}.dose.vcf.gz",
-            "/processing_data/shared_datasets/plasma_proteome/interval/genotypes/b38_TOPMED_imputed/unfiltered/batch_b/chr{chrom}.dose.vcf.gz",
+            "/scratch/dariush.ghasemi/projects/geno_aggregation/geno/batch_a/chr{chrom}_renamed.vcf.gz",
+            "/scratch/dariush.ghasemi/projects/geno_aggregation/geno/batch_b/chr{chrom}_renamed.vcf.gz",
         ],
         infos = [
-            "/processing_data/shared_datasets/plasma_proteome/interval/genotypes/b38_TOPMED_imputed/unfiltered/batch_a/chr{chrom}.info.gz",
-            "/processing_data/shared_datasets/plasma_proteome/interval/genotypes/b38_TOPMED_imputed/unfiltered/batch_b/chr{chrom}.info.gz",
+            "/scratch/dariush.ghasemi/projects/geno_aggregation/geno/batch_a/chr{chrom}_renamed.info.gz",
+            "/scratch/dariush.ghasemi/projects/geno_aggregation/geno/batch_b/chr{chrom}_renamed.info.gz",
         ],
     output:
         "geno/combined/chr{chrom}.dose.vcf.gz",
     params:
+        prefix = lambda wc, output: str(output).removesuffix(".vcf.gz"),
         cores = config.get("cores").get("immerge"),
         missing = config.get("immerge").get("missing"),
         r2_limit = config.get("immerge").get("r2_threshold"),

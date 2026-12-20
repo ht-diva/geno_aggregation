@@ -9,7 +9,7 @@ print(version("IMMerge"))
 run_merge_files({
     "--input": snakemake.input["vcfs"],
     "--info":  snakemake.input["infos"], #[ str(str(vcf).replace('.dose.vcf.gz', '.info.gz')) for vcf in snakemake.input["vcfs"] ],
-    "--output": snakemake.output,
+    "--output": snakemake.params["prefix"],
     #"--retained_snp_list": None,
 	"--thread": snakemake.params["cores"],
 	"--missing": snakemake.params["missing"],
