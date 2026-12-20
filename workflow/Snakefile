@@ -11,7 +11,7 @@ configfile: "config/config.yaml"
 include: "rules/input.smk"
 
 
-if config.get("run", {}).get("index_vcf"):
+if config.get("run", {}) == "index_vcf":
 
     include: "rules/index_genotype.smk"
 
@@ -19,13 +19,22 @@ if config.get("run", {}).get("index_vcf"):
         input:
             expand("geno/{batch}/chr{chrom}.dose.vcf.gz.tbi", batch = ibatch, chrom = ichrom),
 
-if config.get("run", {}).get("norm_vcf"):
+elif config.get("run", {}) == "norm_vcf":
 
     include: "rules/normalize_genotype.smk"
 
     rule all:
         input:
             expand("geno/{batch}/chr{chrom}.dose.norm.vcf.gz", batch = ibatch, chrom = ichrom),
+
+elif config.get("run", {}) == "merge_vcf":
+
+    include: "rules/create_info.smk"
+    include: "rules/combine_genotype.smk"
+
+    rule all:
+        input:
+            expand("geno/combined/chr{chrom}.dose.vcf.gz", batch = ibatch, chrom = ichrom),
 
 else:
 
