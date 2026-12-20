@@ -7,7 +7,7 @@ retries: 0
 max-jobs-per-second: 100
 max-status-checks-per-second: 1
 local-cores: 1
-cores: &cores 8
+cores: &cores 4
 latency-wait: 60
 keep-going: True
 rerun-incomplete: False
@@ -25,7 +25,8 @@ default-resources:
 set-threads:
     index_geno: *cores
     normalize_geno: *cores
-    rule_next: *cores
+    create_info: *cores
+    combine_geno: *cores
     rule_next: *cores
 set-resources:
     index_geno:
@@ -34,8 +35,11 @@ set-resources:
     normalize_geno:
         mem_mb: 256 + attempt * 256
         threads: *cores
-    rule_next:
-        mem_mb: 3500 + attempt * 512
+    create_info:
+        mem_mb: 1500 + attempt * 512
+        threads: *cores
+    combine_geno:
+        mem_mb: 6000 + attempt * 2000
         threads: *cores
     rule_next:
         mem_mb: 3500 + attempt * 512
