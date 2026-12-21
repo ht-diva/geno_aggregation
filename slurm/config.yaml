@@ -35,6 +35,9 @@ set-resources:
     normalize_geno:
         mem_mb: 256 + attempt * 256
         threads: *cores
+    remove_duplicates:
+        mem_mb: 256 + attempt * 256
+        threads: *cores
     create_info:
         mem_mb: 1500 + attempt * 512
         threads: *cores
