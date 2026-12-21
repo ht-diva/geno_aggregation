@@ -26,13 +26,10 @@ ibatch = sorted(config["batches"])
 def ws_path(file_path):
     return str(Path(config.get("workspace"), file_path))
 
-# return locus of locuseq
-def get_locus(wildcards):
-    return str(data.loc[wildcards, "locus"])
 
-def get_pgen(wildcards):
-    path = config.get("pgen_path")
-    filename = f"{path}/chr{wildcards.chrom}.pgen"
+def get_info(wildcards):
+    path = config.get("geno_path")
+    filename = f"{path}/{wildcards.batch}/chr{wildcards.chrom}.info.gz"
     return str(Path(filename))
 
 def out_path(file_path):
