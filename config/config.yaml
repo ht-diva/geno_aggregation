@@ -1,10 +1,12 @@
 
-run:
-  index_vcf: True
-  norm_vcf: False
+run: "merge_vcf"
+#  index_vcf: Flase
+#  norm_vcf: False
+#  merge_vcf: True
 
 workspace: "results/test_chr22"
 reference: "/group/diangelantonio/public_data/liftOver/hg38.fa"
+geno_path: "/processing_data/shared_datasets/plasma_proteome/interval/genotypes/b38_TOPMED_imputed/unfiltered"
 chroms: [22] #[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]
 batches: ['batch_a', 'batch_b']
 
