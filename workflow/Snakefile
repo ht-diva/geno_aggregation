@@ -29,12 +29,14 @@ elif config.get("run", {}) == "norm_vcf":
 
 elif config.get("run", {}) == "merge_vcf":
 
+    include: "rules/remove_duplicates.smk"
     include: "rules/create_info.smk"
     include: "rules/combine_genotype.smk"
 
     rule all:
         input:
             expand("geno/combined/chr{chrom}.dose.vcf.gz", batch = ibatch, chrom = ichrom),
+            expand("geno/duplicate/{batch}/chr{chrom}_imputed_to_remove.tsv", batch = ibatch, chrom = ichrom)
 
 else:
 
