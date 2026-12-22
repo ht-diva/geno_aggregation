@@ -5,7 +5,8 @@ from snakemake.utils import min_version
 min_version("8.11.0") # --benchmark-extended support
 
 
-configfile: "config/config.yaml"
+configfile_path = "config/config.yaml"
+configfile: configfile_path
 
 
 include: "rules/input.smk"
