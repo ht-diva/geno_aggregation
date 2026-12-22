@@ -37,9 +37,8 @@ def out_path(file_path):
 
 # return genotype
 def get_geno(wildcards):
-    chrom = data.loc[wildcards.locus, "chr"]
-    path = config.get("vcf_path")
-    filename = f"{path}/chr{chrom}.vcf.gz"
+    path = config.get("geno_path")
+    filename = f"{path}/{wildcards.batch}/chr{wildcards.chrom}.dose.vcf.gz"
     return str(Path(filename))
 
 
